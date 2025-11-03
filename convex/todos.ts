@@ -1,5 +1,39 @@
 import { query, mutation } from "./_generated/server";
+import type { DatabaseReader, DatabaseWriter } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
 import { v } from "convex/values";
+
+type Db = DatabaseReader | DatabaseWriter;
+
+async function getExtremeOrder(
+  db: Db,
+  direction: "min" | "max",
+  excludeId?: Id<"todos">
+) {
+  const todos = await db
+    .query("todos")
+    .withIndex("by_order", q => q)
+    .collect();
+  let target: number | null = null;
+
+  for (const todo of todos) {
+    if (excludeId && todo._id === excludeId) continue;
+    const orderValue =
+      typeof todo.order === "number" ? todo.order : 0;
+
+    if (target === null) {
+      target = orderValue;
+      continue;
+    }
+
+    target =
+      direction === "min"
+        ? Math.min(target, orderValue)
+        : Math.max(target, orderValue);
+  }
+
+  return target;
+}
 
 export const list = query({
   args: {},
@@ -15,11 +49,11 @@ export const list = query({
 export const create = mutation({
   args: { text: v.string() },
   handler: async (ctx, args) => {
-    const count = await ctx.db.query("todos").count();
+    const minOrder = await getExtremeOrder(ctx.db, "min");
     const id = await ctx.db.insert("todos", {
       text: args.text,
       completed: false,
-      order: count
+      order: minOrder === null ? 0 : minOrder - 1
     });
     return id;
   }
@@ -37,7 +71,21 @@ export const toggle = mutation({
   handler: async (ctx, args) => {
     const doc = await ctx.db.get(args.todoId);
     if (!doc) return;
-    await ctx.db.patch(args.todoId, { completed: !doc.completed });
+    const completing = !doc.completed;
+
+    if (completing) {
+      const maxOrder = await getExtremeOrder(ctx.db, "max", args.todoId);
+      await ctx.db.patch(args.todoId, {
+        completed: true,
+        order: maxOrder === null ? 0 : maxOrder + 1
+      });
+    } else {
+      const minOrder = await getExtremeOrder(ctx.db, "min", args.todoId);
+      await ctx.db.patch(args.todoId, {
+        completed: false,
+        order: minOrder === null ? 0 : minOrder - 1
+      });
+    }
   }
 });
 

@@ -21,7 +21,8 @@ export default function TodoInput() {
         <Feather name="circle" size={24} color={"#E3E4F1"} />
       </Pressable>
       <TextInput
-        className="flex-1 text-lg text-input-new-light dark:text-input-new-dark placeholder:text-dim dark:placeholder:text-dim-dark"
+        className="flex-1 text-lg text-input-new-light dark:text-input-new-dark [placeholder]:text-dim dark:[placeholder]:text-dim-dark"
+        style={{ fontFamily: "JosefinSans_400Regular" }}
         placeholder="Create a new todo"
         value={text}
         onChangeText={setText}

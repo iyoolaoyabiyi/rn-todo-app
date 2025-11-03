@@ -46,6 +46,7 @@ export default function TodoItem({ todo, drag, isActive }: { todo: TodoDoc; drag
         onBlur={saveIfChanged}
         editable
         className={`flex-1 text-[18px] ${todo.completed ? "line-through text-input-done-light dark:text-input-done-dark" : "text-dimmer dark:text-dimmer-dark"}`}
+        style={{ fontFamily: "JosefinSans_400Regular" }}
       />
 
       {/* Delete */}

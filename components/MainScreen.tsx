@@ -10,7 +10,10 @@ export default function MainScreen() {
       <View className="gap-4">
         <TodoInput />
         <TodoList />
-        <Text className="text-sm text-dim dark:text-dim-dark text-center mt-8">
+        <Text
+          className="text-sm text-dim dark:text-dim-dark text-center mt-8"
+          style={{ fontFamily: "JosefinSans_400Regular" }}
+        >
           Drag and drop to reorder list
         </Text>
       </View>

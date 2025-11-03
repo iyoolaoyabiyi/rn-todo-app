@@ -44,9 +44,19 @@ export default function TodoList() {
 
         {/* Footer row (items left + Clear Completed) */}
         <View className="flex-row items-center justify-between px-5 py-4">
-          <Text className="text-sm text-dim dark:text-dim-dark">{itemsLeft} items left</Text>
+          <Text
+            className="text-sm text-dim dark:text-dim-dark"
+            style={{ fontFamily: "JosefinSans_400Regular" }}
+          >
+            {itemsLeft} items left
+          </Text>
           <Pressable onPress={() => clearCompleted()}>
-            <Text className="text-sm text-dim dark:text-dim-dark">Clear Completed</Text>
+            <Text
+              className="text-sm text-dim dark:text-dim-dark"
+              style={{ fontFamily: "JosefinSans_400Regular" }}
+            >
+              Clear Completed
+            </Text>
           </Pressable>
         </View>
       </View>
@@ -55,7 +65,12 @@ export default function TodoList() {
       <View className="flex-row items-center justify-center gap-6 bg-raised-light dark:bg-raised-dark mt-4 p-4 rounded-md">
         {FILTERS.map(f => (
           <Pressable key={f} onPress={() => setFilter(f)}>
-            <Text className={`text-sm font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}>{f}</Text>
+            <Text
+              className={`text-sm font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
+              style={{ fontFamily: filter === f ? "JosefinSans_700Bold" : "JosefinSans_400Regular" }}
+            >
+              {f}
+            </Text>
           </Pressable>
         ))}
       </View>
