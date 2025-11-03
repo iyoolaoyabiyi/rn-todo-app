@@ -1,18 +1,26 @@
 import React from "react";
-import { View } from "react-native";
+import { View, ImageBackground, StyleSheet } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Header from "./Header";
 
 export default function Screen({ children }: { children: React.ReactNode }) {
+  const bannerImage = require("../assets/bg.png");
+
   return (
     <View className="flex-1 bg-bg-light dark:bg-bg-dark">
-      {/* Top gradient banner */}
-      <LinearGradient
-        colors={["#5596FF", "#AC2DEB"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={{ height: 240 }}
-      />
+      {/* Top banner image with gradient overlay */}
+      <ImageBackground
+        source={bannerImage}
+        resizeMode="cover"
+        style={{ height: 240, width: "100%" }}
+      >
+        <LinearGradient
+          colors={["rgba(85, 150, 255, 0.82)", "rgba(172, 45, 235, 0.82)"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFillObject}
+        />
+      </ImageBackground>
       {/* Content container overlays the gradient */}
       <View className="px-6 -mt-28">
         <Header />
