@@ -1,0 +1,6 @@
+**/*node_modules
+.env.local
+.expo/
+.idea
+dev
+.env
