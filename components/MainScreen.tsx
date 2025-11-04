@@ -11,8 +11,11 @@ export default function MainScreen() {
         <TodoInput />
         <TodoList />
         <Text
-          className="text-sm text-dim dark:text-dim-dark text-center mt-8"
-          style={{ fontFamily: "JosefinSans_400Regular" }}
+          className="text-sm text-dim dark:text-dim-dark text-center"
+          style={{
+            fontFamily: "JosefinSans_400Regular",
+            marginTop: 32
+          }}
         >
           Drag and drop to reorder list
         </Text>

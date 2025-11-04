@@ -15,8 +15,9 @@ export default function TodoList() {
   const todos = useQuery(api.todos.list) as TodoDoc[] | undefined;
   const reorder = useMutation(api.todos.reorder);
   const clearCompleted = useMutation(api.todos.clearCompleted);
-  const { width } = useWindowDimensions();
-  const isWideLayout = width >= 768;
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
+  const isWideLayout = width >= 768 || isLandscape;
 
   if (!todos) {
     return <ActivityIndicator size="large" color="#3A7CFD" />;
@@ -42,7 +43,9 @@ export default function TodoList() {
             keyExtractor={(item) => String(item._id)}
             onDragEnd={onDragEnd}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ paddingBottom: 8 }}
+            contentContainerStyle={{ paddingBottom: 8, flexGrow: 1 }}
+            className="md:flex-1"
+            // style={{ flex: 1 }}
             renderItem={({ item, drag, isActive }) => (
               <ScaleDecorator>
                 <TodoItem todo={item} drag={drag} isActive={isActive} />
