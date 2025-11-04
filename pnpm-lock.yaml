@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@babel/plugin-transform-react-jsx':
+        specifier: ^7.27.1
+        version: 7.27.1(@babel/core@7.28.5)
       '@expo-google-fonts/josefin-sans':
         specifier: ^0.4.2
         version: 0.4.2
