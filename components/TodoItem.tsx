@@ -35,7 +35,7 @@ export default function TodoItem({ todo, drag, isActive }: { todo: TodoDoc; drag
             <Feather name="check" size={16} color="#FFF" />
           </LinearGradient>
         ) : (
-          <Feather name="circle" size={24} color={"#E3E4F1"} />
+          <Feather name="circle" size={24} color={"#494C6B"} />
         )}
       </Pressable>
 
@@ -45,7 +45,7 @@ export default function TodoItem({ todo, drag, isActive }: { todo: TodoDoc; drag
         onChangeText={setText}
         onBlur={saveIfChanged}
         editable
-        className={`flex-1 text-[18px] ${todo.completed ? "line-through text-input-done-light dark:text-input-done-dark" : "text-dimmer dark:text-dimmer-dark"}`}
+        className={`flex-1 text-[18px] ${todo.completed ? "line-through text-input-edit-light dark:text-dimmer-dark" : "text-dimmer dark:text-input-edit-dark"}`}
         style={{ fontFamily: "JosefinSans_400Regular" }}
       />
 

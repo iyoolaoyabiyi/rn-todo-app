@@ -20,8 +20,8 @@ module.exports = {
         "checkbox-dark": "#393A4B",
         "input-new-light": "#393A4B",
         "input-new-dark": "#C8CBE7",
-        "input-done-light": "#D1D2DA",
-        "input-done-dark": "#C8CBE7",
+        "input-edit-light": "#D1D2DA",
+        "input-edit-dark": "#C8CBE7",
         "filter-blue": "#3A7CFD"
       }
     }

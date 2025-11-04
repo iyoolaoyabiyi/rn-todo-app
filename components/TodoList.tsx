@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, ActivityIndicator, Pressable } from "react-native";
+import { View, Text, ActivityIndicator, Pressable, useWindowDimensions } from "react-native";
 import DraggableFlatList, { ScaleDecorator } from "react-native-draggable-flatlist";
 import { useQuery, useMutation } from "convex/react";
 import { api } from "../convex/_generated/api";
@@ -15,6 +15,8 @@ export default function TodoList() {
   const todos = useQuery(api.todos.list) as TodoDoc[] | undefined;
   const reorder = useMutation(api.todos.reorder);
   const clearCompleted = useMutation(api.todos.clearCompleted);
+  const { width } = useWindowDimensions();
+  const isWideLayout = width >= 768;
 
   if (!todos) {
     return <ActivityIndicator size="large" color="#3A7CFD" />;
@@ -43,14 +45,41 @@ export default function TodoList() {
         />
 
         {/* Footer row (items left + Clear Completed) */}
-        <View className="flex-row items-center justify-between px-5 py-4">
+        <View
+          className="px-5 py-4"
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: isWideLayout ? "space-between" : "flex-start",
+            gap: isWideLayout ? undefined : 16
+          }}
+        >
           <Text
             className="text-sm text-dim dark:text-dim-dark"
             style={{ fontFamily: "JosefinSans_400Regular" }}
           >
             {itemsLeft} items left
           </Text>
-          <Pressable onPress={() => clearCompleted()}>
+
+          {isWideLayout && (
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 24 }}>
+              {FILTERS.map(f => (
+                <Pressable key={f} onPress={() => setFilter(f)}>
+                  <Text
+                    className={`text-sm font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
+                    style={{ fontFamily: filter === f ? "JosefinSans_700Bold" : "JosefinSans_400Regular" }}
+                  >
+                    {f}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+
+          <Pressable
+            onPress={() => clearCompleted()}
+            style={{ marginLeft: isWideLayout ? 0 : "auto" }}
+          >
             <Text
               className="text-sm text-dim dark:text-dim-dark"
               style={{ fontFamily: "JosefinSans_400Regular" }}
@@ -62,18 +91,20 @@ export default function TodoList() {
       </View>
 
       {/* Filter bar (mobile) */}
-      <View className="flex-row items-center justify-center gap-6 bg-raised-light dark:bg-raised-dark mt-4 p-4 rounded-md">
-        {FILTERS.map(f => (
-          <Pressable key={f} onPress={() => setFilter(f)}>
-            <Text
-              className={`text-sm font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
-              style={{ fontFamily: filter === f ? "JosefinSans_700Bold" : "JosefinSans_400Regular" }}
-            >
-              {f}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+      {!isWideLayout && (
+        <View className="flex-row items-center justify-center gap-6 bg-raised-light dark:bg-raised-dark mt-4 p-4 rounded-md">
+          {FILTERS.map(f => (
+            <Pressable key={f} onPress={() => setFilter(f)}>
+              <Text
+                className={`text-sm font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
+                style={{ fontFamily: filter === f ? "JosefinSans_700Bold" : "JosefinSans_400Regular" }}
+              >
+                {f}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      )}
     </View>
   );
 }

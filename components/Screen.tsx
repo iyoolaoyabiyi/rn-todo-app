@@ -1,10 +1,16 @@
 import React from "react";
-import { View, ImageBackground, StyleSheet } from "react-native";
+import { View, ImageBackground, StyleSheet, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Header from "./Header";
 
 export default function Screen({ children }: { children: React.ReactNode }) {
   const bannerImage = require("../assets/bg.png");
+  const { width } = useWindowDimensions();
+
+  const bannerHeight =
+    width >= 1024 ? 360 : width >= 768 ? 320 : width >= 480 ? 280 : 240;
+  const overlap = Math.min(bannerHeight * 0.55, 160);
+  const basePadding = width >= 768 ? 32 : 24;
 
   return (
     <View className="flex-1 bg-bg-light dark:bg-bg-dark">
@@ -12,7 +18,7 @@ export default function Screen({ children }: { children: React.ReactNode }) {
       <ImageBackground
         source={bannerImage}
         resizeMode="cover"
-        style={{ height: 240, width: "100%" }}
+        style={{ height: bannerHeight, width: "100%" }}
       >
         <LinearGradient
           colors={["rgba(85, 150, 255, 0.82)", "rgba(172, 45, 235, 0.82)"]}
@@ -22,10 +28,18 @@ export default function Screen({ children }: { children: React.ReactNode }) {
         />
       </ImageBackground>
       {/* Content container overlays the gradient */}
-      <View className="px-6 -mt-28">
-        <Header />
-        <View className="w-full max-w-[540px]">
-          {children}
+      <View
+        style={{
+          paddingHorizontal: basePadding,
+          marginTop: -overlap,
+          alignItems: "center"
+        }}
+      >
+        <View style={{ width: "100%", maxWidth: 560 }}>
+          <Header />
+          <View style={{ width: "100%" }}>
+            {children}
+          </View>
         </View>
       </View>
     </View>

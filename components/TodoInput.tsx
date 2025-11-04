@@ -18,10 +18,10 @@ export default function TodoInput() {
   return (
     <View className="flex-row items-center bg-raised-light dark:bg-raised-dark px-5 py-4 rounded-md shadow-md">
       <Pressable className="mr-4" accessibilityLabel="disabled-checkbox">
-        <Feather name="circle" size={24} color={"#E3E4F1"} />
+        <Feather name="circle" size={24} color={"#494C6B"} />
       </Pressable>
       <TextInput
-        className="flex-1 text-lg text-input-new-light dark:text-input-new-dark [placeholder]:text-dim dark:[placeholder]:text-dim-dark"
+        className="flex-1 text-lg text-input-new-light dark:text-input-new-dark placeholder:text-dim dark:placeholder:text-dim-dark"
         style={{ fontFamily: "JosefinSans_400Regular" }}
         placeholder="Create a new todo"
         value={text}

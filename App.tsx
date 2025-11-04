@@ -7,17 +7,24 @@ import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from '@expo-google-fonts/josefin-sans/useFonts';
 import { JosefinSans_400Regular } from '@expo-google-fonts/josefin-sans/400Regular';
 import { JosefinSans_700Bold } from '@expo-google-fonts/josefin-sans/700Bold';
-// import { useFonts, JosefinSans_400Regular, JosefinSans_700Bold } from "@expo-google-fonts/josefin-sans";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useColorScheme } from "nativewind";
-import { View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import MainScreen from "./components/MainScreen";
 
 SplashScreen.preventAutoHideAsync();
 
-const convex = new ConvexReactClient("http://10.0.2.2:3210");
+const convexUrl = process.env.EXPO_PUBLIC_CONVEX_URL;
+
+if (!convexUrl) {
+  throw new Error(
+    "Missing EXPO_PUBLIC_CONVEX_URL environment variable. Make sure it is defined in your .env file."
+  );
+}
+
+const convex = new ConvexReactClient(convexUrl);
 
 export default function App() {
   const [fontsLoaded] = useFonts({
@@ -40,12 +47,17 @@ export default function App() {
 
   return (
     <ConvexProvider client={convex}>
-      <GestureHandlerRootView style={{ flex: 1 }}>
-        <View className="flex-1 bg-bg-light dark:bg-bg-dark">
-          <StatusBar style="light" />
-          <MainScreen />
-        </View>
-      </GestureHandlerRootView>
+      <SafeAreaProvider>
+        <GestureHandlerRootView style={{ flex: 1 }}>
+          <SafeAreaView
+            className="flex-1 bg-bg-light dark:bg-bg-dark"
+            edges={["top", "right", "bottom", "left"]}
+          >
+            <StatusBar style="light" />
+            <MainScreen />
+          </SafeAreaView>
+        </GestureHandlerRootView>
+      </SafeAreaProvider>
     </ConvexProvider>
   );
 }
