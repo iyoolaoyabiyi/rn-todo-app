@@ -27,7 +27,7 @@ export default function TodoInput() {
         value={text}
         onChangeText={setText}
         onSubmitEditing={onAdd}
-        blurOnSubmit
+        submitBehavior="blurAndSubmit"
         returnKeyType="done"
       />
     </View>
