@@ -31,18 +31,25 @@ export default function TodoList() {
   };
 
   return (
-    <View>
-      <View className="bg-raised-light dark:bg-raised-dark rounded-md overflow-hidden shadow-md">
-        <DraggableFlatList
-          data={filtered}
-          keyExtractor={(item) => String(item._id)}
-          onDragEnd={onDragEnd}
-          renderItem={({ item, drag, isActive }) => (
-            <ScaleDecorator>
-              <TodoItem todo={item} drag={drag} isActive={isActive} />
-            </ScaleDecorator>
-          )}
-        />
+    <View className="flex-1" style={{ minHeight: 0 }}>
+      <View
+        className="bg-raised-light dark:bg-raised-dark rounded-md overflow-hidden shadow-md"
+        style={{ flex: 1, minHeight: 0 }}
+      >
+        <View style={{ flex: 1, minHeight: 0 }}>
+          <DraggableFlatList
+            data={filtered}
+            keyExtractor={(item) => String(item._id)}
+            onDragEnd={onDragEnd}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ paddingBottom: 8 }}
+            renderItem={({ item, drag, isActive }) => (
+              <ScaleDecorator>
+                <TodoItem todo={item} drag={drag} isActive={isActive} />
+              </ScaleDecorator>
+            )}
+          />
+        </View>
 
         {/* Footer row (items left + Clear Completed) */}
         <View
@@ -66,7 +73,7 @@ export default function TodoList() {
               {FILTERS.map(f => (
                 <Pressable key={f} onPress={() => setFilter(f)}>
                   <Text
-                    className={`text-sm font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
+                    className={`text-base font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
                     style={{ fontFamily: filter === f ? "JosefinSans_700Bold" : "JosefinSans_400Regular" }}
                   >
                     {f}
@@ -92,11 +99,14 @@ export default function TodoList() {
 
       {/* Filter bar (mobile) */}
       {!isWideLayout && (
-        <View className="flex-row items-center justify-center gap-6 bg-raised-light dark:bg-raised-dark mt-4 p-4 rounded-md">
+        <View
+          className="flex-row items-center justify-center gap-6 bg-raised-light dark:bg-raised-dark mt-4 p-4 rounded-md"
+          style={{ flexShrink: 0 }}
+        >
           {FILTERS.map(f => (
             <Pressable key={f} onPress={() => setFilter(f)}>
               <Text
-                className={`text-sm font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
+                className={`text-base font-bold ${filter === f ? "text-filter-blue" : "text-dim dark:text-dim-dark"}`}
                 style={{ fontFamily: filter === f ? "JosefinSans_700Bold" : "JosefinSans_400Regular" }}
               >
                 {f}

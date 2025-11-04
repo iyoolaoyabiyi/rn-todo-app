@@ -7,7 +7,7 @@ import TodoList from "./TodoList";
 export default function MainScreen() {
   return (
     <Screen>
-      <View className="gap-4">
+      <View className="flex-1 gap-4 pb-8">
         <TodoInput />
         <TodoList />
         <Text

@@ -30,14 +30,15 @@ export default function Screen({ children }: { children: React.ReactNode }) {
       {/* Content container overlays the gradient */}
       <View
         style={{
+          flex: 1,
           paddingHorizontal: basePadding,
           marginTop: -overlap,
           alignItems: "center"
         }}
       >
-        <View style={{ width: "100%", maxWidth: 560 }}>
+        <View style={{ width: "100%", maxWidth: 560, flex: 1, minHeight: 0 }}>
           <Header />
-          <View style={{ width: "100%" }}>
+          <View style={{ width: "100%", flex: 1, minHeight: 0 }}>
             {children}
           </View>
         </View>
