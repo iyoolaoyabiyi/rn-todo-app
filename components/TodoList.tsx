@@ -25,6 +25,7 @@ export default function TodoList() {
 
   const filtered = todos.filter(t => filter === "All" ? true : filter === "Active" ? !t.completed : t.completed);
   const itemsLeft = todos.filter(t => !t.completed).length;
+  const hasCompleted = todos.some(t => t.completed);
 
   const onDragEnd = ({ data }: { data: TodoDoc[] }) => {
     if (filter !== "All") return; // only allow reorder in All
@@ -44,8 +45,6 @@ export default function TodoList() {
             onDragEnd={onDragEnd}
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={{ paddingBottom: 8, flexGrow: 1 }}
-            className="md:flex-1"
-            // style={{ flex: 1 }}
             renderItem={({ item, drag, isActive }) => (
               <ScaleDecorator>
                 <TodoItem todo={item} drag={drag} isActive={isActive} />
@@ -87,8 +86,12 @@ export default function TodoList() {
           )}
 
           <Pressable
-            onPress={() => clearCompleted()}
-            style={{ marginLeft: isWideLayout ? 0 : "auto" }}
+            onPress={async () => {
+              if (!hasCompleted) return;
+              await clearCompleted({});
+            }}
+            disabled={!hasCompleted}
+            style={{ marginLeft: isWideLayout ? 0 : "auto", opacity: hasCompleted ? 1 : 0.4 }}
           >
             <Text
               className="text-sm text-dim dark:text-dim-dark"

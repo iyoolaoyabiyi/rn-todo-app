@@ -101,8 +101,7 @@ export const clearCompleted = mutation({
   handler: async (ctx) => {
     const completed = await ctx.db
       .query("todos")
-      .withIndex("by_order", q => q)
-      .filter(q => q.eq("completed", true))
+      .withIndex("by_completed", q => q.eq("completed", true))
       .collect();
     for (const t of completed) await ctx.db.delete(t._id);
   }

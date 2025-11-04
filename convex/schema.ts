@@ -6,5 +6,7 @@ export default defineSchema({
     text: v.string(),
     completed: v.boolean(),
     order: v.number()
-  }).index("by_order", ["order"])
+  })
+    .index("by_order", ["order"])
+    .index("by_completed", ["completed", "order"])
 });
